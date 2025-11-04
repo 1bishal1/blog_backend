@@ -1,10 +1,10 @@
-const add=(a,b)=> {
+const add = (a, b) => {
     return a + b;
-}
-const subtract=(a,b)=> {
-    return a - b;
+};
 
-}
+const subtract = (a, b) => {
+    return a - b;
+};
 // const addResult=add(5,3);
 // const subtractResult=subtract(5,3);
 

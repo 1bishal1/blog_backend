@@ -1,8 +1,12 @@
 const mongoose = require("mongoose");
 const config = require("./config");
 const db = {};
+
 db.connect = async () => {
   try {
+    if (!config.MONGODB_URI) {
+      throw new Error("MONGODB_URI is not defined in environment variables");
+    }
     await mongoose.connect(config.MONGODB_URI);
     console.log("Database connected successfully");
   } catch (error) {
@@ -10,6 +14,7 @@ db.connect = async () => {
     process.exit(1);
   }
 };
+
 db.disconnect = async () => {
   try {
     await mongoose.connection.close();

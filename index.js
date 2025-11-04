@@ -29,7 +29,7 @@ const authRoutes = require("./src/routes/authRoutes");
 const postRoutes = require("./src/routes/postRoutes");
 
 app.use("/api/auth/v1", authRoutes);
-// app.use("/api/posts/v1", postRoutes);
+app.use("/api/posts/v1", postRoutes);
 
 const port = config.PORT;
 

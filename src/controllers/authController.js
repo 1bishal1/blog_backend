@@ -42,16 +42,10 @@ const register = async (req, res) => {
 
     await user.save();
 
+    // Never send back password - exclude password from response
+    const { password: _, ...safeUser } = user.toObject();
 
-
-    // Never send back password
-    // const userData = {
-    //   id: user._id,
-    //   username: user.username,
-    //   email: user.email,
-    // };
-
-    res.status(201).json({ message: "User registered successfully", user });
+    res.status(201).json({ message: "User registered successfully", user: safeUser });
   } catch (error) {
     console.error("Error registering user:", error);
     res.status(500).json({ error: "Server error. Please try again later." });
